@@ -1,0 +1,70 @@
+# Odoo field check, 2026-12-21T13:21:24
+# server_version: 17.0-20260908, database: qdopt
+
+app sale_management: installed 17.0.1.0
+app stock: installed 17.0.1.1
+app purchase: installed 17.0.1.2
+
+[product.supplierinfo]  25 fields
+  OK       partner_id         many2one -> res.partner  (Vendor)
+  OK       product_tmpl_id    many2one -> product.template  (Product Template)
+  OK       product_id         many2one -> product.product  (Product Variant)
+  OK       min_qty            float  (Quantity)
+  OK       price              float  (Price)
+  OK       delay              integer  (Delivery Lead Time)
+  OK       date_start         date  (Start Date)
+  OK       date_end           date  (End Date)
+  OK       sequence           integer  (Sequence)
+
+[purchase.order]  77 fields
+  OK       partner_id         many2one -> res.partner  (Vendor)
+  OK       state              selection  (Status)
+  OK       origin             char  (Source Document)
+  OK       notes              html  (Terms and Conditions)
+  OK       order_line         one2many -> purchase.order.line  (Order Lines)
+  OK       amount_total       monetary  (Total)
+  OK       name               char  (Order Reference)
+
+[purchase.order.line]  51 fields
+  OK       order_id           many2one -> purchase.order  (Order Reference)
+  OK       product_id         many2one -> product.product  (Product)
+  OK       product_qty        float  (Quantity)
+  OK       price_unit         float  (Unit Price)
+  OK       product_uom        many2one -> uom.uom  (Unit of Measure)
+  OK       name               text  (Description)
+
+[sale.order]  104 fields
+  OK       partner_id         many2one -> res.partner  (Customer)
+  OK       state              selection  (Status)
+  OK       date_order         datetime  (Order Date)
+  OK       order_line         one2many -> sale.order.line  (Order Lines)
+  OK       client_order_ref   char  (Customer Reference)
+
+[sale.order.line]  70 fields
+  OK       order_id           many2one -> sale.order  (Order Reference)
+  OK       product_id         many2one -> product.product  (Product)
+  OK       product_uom_qty    float  (Quantity)
+  OK       state              selection  (Order Status)
+
+[stock.quant]  39 fields
+  OK       product_id         many2one -> product.product  (Product)
+  OK       quantity           float  (Quantity)
+  OK       location_id        many2one -> stock.location  (Location)
+
+[product.product]  156 fields
+  OK       default_code       char  (Internal Reference)
+  OK       name               char  (Name)
+  OK       product_tmpl_id    many2one -> product.template  (Product Template)
+  OK       uom_id             many2one -> uom.uom  (Unit of Measure)
+
+[product.template]  124 fields
+  OK       default_code       char  (Internal Reference)
+  OK       name               char  (Name)
+  OK       detailed_type      selection  (Product Type)
+  OK       purchase_ok        boolean  (Can be Purchased)
+  OK       sale_ok            boolean  (Can be Sold)
+  OK       list_price         float  (Sales Price)
+  OK       standard_price     float  (Cost)
+  OK       seller_ids         one2many -> product.supplierinfo  (Vendors)
+
+All fields used by qdopt exist.

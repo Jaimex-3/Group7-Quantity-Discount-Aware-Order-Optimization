@@ -1,0 +1,44 @@
+500 scenarios, seed 2026, policy A cover 30 days (synthetic demand)
+
+Metrics by policy
+                         Policy  Cost index (A = 100)        95% CI  Discount captured (% of spend)  Avg. stock (% of A)  Stockout rate (%)  Expired stock (% of spend)  Orders violating a constraint (%)
+              A  Static min/max                100.00 100.0 - 100.0                            0.70               100.00               1.36                        0.08                               2.49
+                 B  Classic EOQ                 95.72   95.0 - 96.4                            1.01               213.89               0.93                        0.10                               1.15
+              C  Discount-aware                 98.49  96.5 - 100.5                            7.83               507.61               1.30                        3.28                              26.44
+D  Discount-aware + constraints                 93.44   92.7 - 94.2                            5.99               403.48               0.65                        0.32                               0.00 
+
+Paired saving of policy D
+Comparison  Mean saving (%)      95% CI  Median saving (%)  D cheaper (% of scenarios)  Tie (%)  D dearer (%)
+    D vs A             6.56 5.83 - 7.29               4.81                        89.4      0.0          10.6
+    D vs B             2.28 1.90 - 2.66               0.56                        56.8     30.6          12.6
+    D vs C             2.91 1.97 - 3.85               0.00                        17.0     69.2          13.8 
+
+RQ2: D vs B saving by discount structure
+discount_type   n  D vs B saving (%)      95% CI
+    all_units 250               4.06 3.40 - 4.71
+  incremental 250               0.50 0.25 - 0.75 
+
+RQ3: D vs B saving by factor
+                 Factor        Level   n  D vs B saving (%)      95% CI
+           Holding rate      15-22 % 169               2.22 1.51 - 2.92
+           Holding rate      22-29 % 172               2.18 1.53 - 2.82
+           Holding rate      29-35 % 159               2.46 1.82 - 3.10
+Demand variability (cv) low (<= 0.5) 248               2.56 1.98 - 3.13
+Demand variability (cv) high (> 0.5) 252               2.01 1.50 - 2.51
+         Demand pattern intermittent 166               2.39 1.60 - 3.19
+         Demand pattern       smooth 334               2.22 1.81 - 2.64
+         Capacity limit       absent 271               2.60 2.01 - 3.19
+         Capacity limit      present 229               1.90 1.44 - 2.36
+           Budget limit       absent 247               2.38 1.84 - 2.93
+           Budget limit      present 253               2.18 1.64 - 2.72
+       Shelf-life limit       absent 259               2.60 2.09 - 3.10
+       Shelf-life limit      present 241               1.94 1.36 - 2.52 
+
+RQ3: D vs B saving (%) by deepest discount (rows) and break position / EOQ (columns)
+ratio   < 1x  1-2x  2-3x  > 3x
+disc                          
+13-20% -1.89  7.10  3.13  3.57
+7-13%   1.09  1.95  2.28  2.24
+2-7%   -0.04  1.36  0.88  0.53 
+
+Written: C:\Software\Quantity discount aware order optimization project\03_Code\outputs\tables/*.csv and C:\Software\Quantity discount aware order optimization project\03_Code\outputs\figures/*.png

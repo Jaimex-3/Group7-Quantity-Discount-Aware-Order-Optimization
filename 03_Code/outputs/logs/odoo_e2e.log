@@ -1,0 +1,108 @@
+# Odoo end-to-end run 2026-12-21T13:21:26, Odoo 17.0-20260908, http://127.0.0.1:8069, database qdopt
+
+=== Scenario 1 worked example, no constraints (expect 500 at 9.00)
+$ python scripts/recommend_order.py --product QD-DEMO
+Product   : QD-DEMO Worked example product
+Vendor    : Group 7 Demo Supplier (lead time 7 days)
+Recommend : 500 units at 9.00 (order value 4,500.00)
+Annual TC : 11,370.00
+Recommended by qdopt (quantity-discount-aware ordering). Draft only: review and confirm manually.
+Q = 500 units at 9.00 per unit (all-units tiers: 1+: 10, 100+: 9.5, 500+: 9; source: odoo price lines).
+Annual total cost 11,370.00 = purchase 10,800.00 + ordering 120.00 + holding 450.00; 2.40 orders per year.
+Inputs: annual demand D = 1,200.0 (confirmed sales 2010-06-01 to 2011-05-31), ordering cost S = 50, holding rate h = 20%.
+Constraints: none. Binding constraints: none.
+Stock on hand when recommended: 0.
+
+Created draft RFQ P00011 (id 11, state draft): 500 x 9.00 = 4,500.00 before tax (5,175.00 with the vendor taxes of Odoo). Review and confirm it in Odoo (Purchase > Requests for Quotation).
+--> exit code 0 (expected 0): PASS
+
+=== Scenario 2 shelf life 90 days (expect 251 at 9.50)
+$ python scripts/recommend_order.py --product QD-DEMO --shelf-life-days 90
+Product   : QD-DEMO Worked example product
+Vendor    : Group 7 Demo Supplier (lead time 7 days)
+Recommend : 251 units at 9.50 (order value 2,384.50)
+Annual TC : 11,877.49
+Recommended by qdopt (quantity-discount-aware ordering). Draft only: review and confirm manually.
+Q = 251 units at 9.50 per unit (all-units tiers: 1+: 10, 100+: 9.5, 500+: 9; source: odoo price lines).
+Annual total cost 11,877.49 = purchase 11,400.00 + ordering 239.04 + holding 238.45; 4.78 orders per year.
+Inputs: annual demand D = 1,200.0 (confirmed sales 2010-06-01 to 2011-05-31), ordering cost S = 50, holding rate h = 20%.
+Constraints: shelf life 90 days (Q <= 295). Binding constraints: shelf_life.
+Stock on hand when recommended: 0.
+
+Created draft RFQ P00012 (id 12, state draft): 251 x 9.50 = 2,384.50 before tax (2,742.18 with the vendor taxes of Odoo). Review and confirm it in Odoo (Purchase > Requests for Quotation).
+--> exit code 0 (expected 0): PASS
+
+=== Scenario 3 budget 4,000 (expect 251)
+$ python scripts/recommend_order.py --product QD-DEMO --budget 4000
+Product   : QD-DEMO Worked example product
+Vendor    : Group 7 Demo Supplier (lead time 7 days)
+Recommend : 251 units at 9.50 (order value 2,384.50)
+Annual TC : 11,877.49
+Recommended by qdopt (quantity-discount-aware ordering). Draft only: review and confirm manually.
+Q = 251 units at 9.50 per unit (all-units tiers: 1+: 10, 100+: 9.5, 500+: 9; source: odoo price lines).
+Annual total cost 11,877.49 = purchase 11,400.00 + ordering 239.04 + holding 238.45; 4.78 orders per year.
+Inputs: annual demand D = 1,200.0 (confirmed sales 2010-06-01 to 2011-05-31), ordering cost S = 50, holding rate h = 20%.
+Constraints: budget 4,000.00 per order. Binding constraints: budget.
+Stock on hand when recommended: 0.
+
+Created draft RFQ P00013 (id 13, state draft): 251 x 9.50 = 2,384.50 before tax (2,742.18 with the vendor taxes of Odoo). Review and confirm it in Odoo (Purchase > Requests for Quotation).
+--> exit code 0 (expected 0): PASS
+
+=== Scenario 4 incremental tiers from incremental_tiers.json (expect 682)
+$ python scripts/recommend_order.py --product QD-DEMO --discount-type incremental
+Product   : QD-DEMO Worked example product
+Vendor    : Group 7 Demo Supplier (lead time 7 days)
+Recommend : 682 units at 9.44 (order value 6,437.00)
+Annual TC : 12,057.78
+Recommended by qdopt (quantity-discount-aware ordering). Draft only: review and confirm manually.
+Q = 682 units at 9.44 per unit (incremental tiers: 1+: 10, 100+: 9.5, 500+: 9; source: incremental_tiers.json).
+Annual total cost 12,057.78 = purchase 11,326.10 + ordering 87.98 + holding 643.70; 1.76 orders per year.
+Inputs: annual demand D = 1,200.0 (confirmed sales 2010-06-01 to 2011-05-31), ordering cost S = 50, holding rate h = 20%.
+Constraints: none. Binding constraints: none.
+Stock on hand when recommended: 0.
+
+Created draft RFQ P00014 (id 14, state draft): 682 x 9.44 = 6,436.99 before tax (7,402.54 with the vendor taxes of Odoo). Review and confirm it in Odoo (Purchase > Requests for Quotation).
+--> exit code 0 (expected 0): PASS
+
+=== Scenario 5 Online Retail II product 85123A
+$ python scripts/recommend_order.py --product 85123A
+Product   : 85123A White Hanging Heart T-Light Holder
+Vendor    : Group 7 Demo Supplier (lead time 11 days)
+Recommend : 7701 units at 34.11 (order value 262,681.11)
+Annual TC : 1,730,421.04
+Recommended by qdopt (quantity-discount-aware ordering). Draft only: review and confirm manually.
+Q = 7701 units at 34.11 per unit (all-units tiers: 1+: 37.29, 3513+: 34.96, 7701+: 34.11; source: odoo price lines).
+Annual total cost 1,730,421.04 = purchase 1,703,828.61 + ordering 324.32 + holding 26,268.11; 6.49 orders per year.
+Inputs: annual demand D = 49,951.0 (confirmed sales 2010-05-31 to 2011-05-30), ordering cost S = 50, holding rate h = 20%.
+Constraints: none. Binding constraints: none.
+Stock on hand when recommended: 0.
+
+Created draft RFQ P00015 (id 15, state draft): 7701 x 34.11 = 262,681.11 before tax (302,083.28 with the vendor taxes of Odoo). Review and confirm it in Odoo (Purchase > Requests for Quotation).
+--> exit code 0 (expected 0): PASS
+
+=== Scenario 7a product without price lines
+$ python scripts/recommend_order.py --product QD-NOPRICE
+ERROR: Product 'QD-NOPRICE' has no vendor price lines in Odoo (Purchase tab of the product). Add at least one line with minimum quantity 1.
+--> exit code 2 (expected 2): PASS
+
+=== Scenario 7b budget below the price of one unit
+$ python scripts/recommend_order.py --product QD-DEMO --budget 5
+ERROR: No order quantity for 'QD-DEMO' satisfies the constraints: the budget of 5.00 does not cover one unit (10.00). No RFQ was created.
+--> exit code 2 (expected 2): PASS
+
+=== Scenario 7c wrong password
+ERROR: Login failed for user 'admin' on database 'qdopt': check ODOO_USER and ODOO_API_KEY (or ODOO_PASSWORD).
+--> clear message, no crash: PASS
+
+RFQs created by qdopt (all must be draft):
+  P00011  state=draft  untaxed=4,500.00
+  P00012  state=draft  untaxed=2,384.50
+  P00013  state=draft  untaxed=2,384.50
+  P00014  state=draft  untaxed=6,436.99
+  P00015  state=draft  untaxed=262,681.11
+
+8 of 8 scenarios passed.
+
+=== Scenario 6 buyer approval in the Odoo UI (2026-12-21T13:22:53)
+{'id': 11, 'name': 'P00011', 'state': 'purchase', 'amount_total': 5175.0, 'origin': 'qdopt recommendation', 'date_approve': '2026-12-21 10:22:36'}
+--> state purchase (expected 'purchase' = Purchase Order): PASS

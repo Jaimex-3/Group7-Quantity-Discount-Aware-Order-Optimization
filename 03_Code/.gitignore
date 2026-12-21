@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+data/raw/
+data/interim/
+config/odoo.local.json
+odoo/.env
+*.pyc

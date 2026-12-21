@@ -1,0 +1,8 @@
+step,rows_before,rows_after,removed
+"1 sheet overlap (Dec 1-9, 2010)",1067371,1044848,22523
+2 exact duplicate rows,1044848,1033036,11812
+3 cancellations (Invoice starts with C),1033036,1013932,19104
+4 Quantity <= 0,1013932,1010539,3393
+5 Price <= 0,1010539,1007913,2626
+6 non-product codes,1007913,1003214,4699
+7 empty description,1003214,1003214,0

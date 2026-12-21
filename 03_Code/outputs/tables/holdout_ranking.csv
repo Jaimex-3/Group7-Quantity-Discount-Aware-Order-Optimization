@@ -1,0 +1,3 @@
+run,ranking (cheapest first)
+generated scenarios,D < B < A < C
+held-out real demand,D < B < A < C

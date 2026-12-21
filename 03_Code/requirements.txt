@@ -1,0 +1,15 @@
+# Python >= 3.10 (tested with 3.14)
+# The optimiser core (qdopt.schedule, qdopt.optimizer) uses only the standard library.
+# Simulation, tables and figures:
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+# Calibrated generator (STL decomposition):
+statsmodels>=0.14
+# Reading the Online Retail II Excel file:
+openpyxl>=3.1
+# MILP cross-check (PuLP 3 API; bundles the CBC solver):
+pulp>=2.7,<4
+# Testing:
+pytest>=7.0
+coverage>=7.0

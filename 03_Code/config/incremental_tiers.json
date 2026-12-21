@@ -1,0 +1,4 @@
+{
+  "_comment": "Incremental price tiers by internal reference: [min_qty, unit_price]. Odoo price lines only express all-units discounts (final document, Section 4.3).",
+  "QD-DEMO": {"tiers": [[1, 10.0], [100, 9.5], [500, 9.0]]}
+}

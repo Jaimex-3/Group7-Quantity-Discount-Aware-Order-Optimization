@@ -1,0 +1,5 @@
+Policy,Cost index (A = 100),95% CI,Discount captured (% of spend),Avg. stock (% of A),Stockout rate (%),Expired stock (% of spend),Orders violating a constraint (%)
+A  Static min/max,100.000,100.0 - 100.0,2.796,100.000,6.722,3.273,15.672
+B  Classic EOQ,99.131,98.5 - 99.7,1.288,91.906,6.335,1.687,2.468
+C  Discount-aware,107.312,104.8 - 109.8,9.625,258.005,5.200,7.867,38.089
+D  Discount-aware + constraints,97.712,96.8 - 98.6,6.940,186.812,4.627,3.242,0.000

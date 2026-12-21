@@ -1,0 +1,46 @@
+640 calibrated scenarios per level, seed 2026
+  S                   10   D vs B   4.57%   D vs A   2.87%   D at a discount  73.8%
+  S                   25   D vs B   4.18%   D vs A   3.07%   D at a discount  75.6%
+  S                   50   D vs B   3.80%   D vs A   3.25%   D at a discount  78.0%
+  S                  100   D vs B   3.23%   D vs A   3.53%   D at a discount  78.9%
+  S                  200   D vs B   2.91%   D vs A   3.89%   D at a discount  81.9%
+  S                  400   D vs B   2.56%   D vs A   4.58%   D at a discount  84.2%
+  h                  0.1   D vs B   3.10%   D vs A   4.16%   D at a discount  87.0%
+  h                 0.15   D vs B   3.18%   D vs A   3.87%   D at a discount  84.7%
+  h                  0.2   D vs B   3.19%   D vs A   3.68%   D at a discount  82.3%
+  h                 0.25   D vs B   3.21%   D vs A   3.43%   D at a discount  80.6%
+  h                  0.3   D vs B   3.20%   D vs A   3.26%   D at a discount  77.7%
+  h                  0.4   D vs B   3.12%   D vs A   3.02%   D at a discount  73.3%
+  h                  0.5   D vs B   3.04%   D vs A   2.85%   D at a discount  68.9%
+  max_discount      0.01   D vs B   0.10%   D vs A   1.30%   D at a discount  48.3%
+  max_discount      0.02   D vs B   0.30%   D vs A   1.41%   D at a discount  57.8%
+  max_discount      0.05   D vs B   0.98%   D vs A   1.82%   D at a discount  72.2%
+  max_discount       0.1   D vs B   2.81%   D vs A   3.17%   D at a discount  81.9%
+  max_discount      0.15   D vs B   4.88%   D vs A   4.77%   D at a discount  85.3%
+  max_discount       0.2   D vs B   7.14%   D vs A   6.54%   D at a discount  87.0%
+  max_discount       0.3   D vs B  11.66%   D vs A  10.06%   D at a discount  88.4%
+  break_multiple     0.5   D vs B   0.84%   D vs A   1.82%   D at a discount 100.0%
+  break_multiple       1   D vs B   1.74%   D vs A   2.76%   D at a discount  97.8%
+  break_multiple     1.5   D vs B   4.73%   D vs A   3.45%   D at a discount  92.3%
+  break_multiple       2   D vs B   4.55%   D vs A   3.95%   D at a discount  86.2%
+  break_multiple       3   D vs B   3.68%   D vs A   3.89%   D at a discount  73.6%
+  break_multiple       5   D vs B   2.14%   D vs A   2.86%   D at a discount  50.2%
+  break_multiple       8   D vs B   1.33%   D vs A   2.22%   D at a discount  33.0%
+  lead_time            1   D vs B   4.10%   D vs A   3.72%   D at a discount  84.1%
+  lead_time            3   D vs B   3.78%   D vs A   3.76%   D at a discount  82.8%
+  lead_time            7   D vs B   3.50%   D vs A   3.84%   D at a discount  80.8%
+  lead_time           14   D vs B   3.00%   D vs A   3.44%   D at a discount  78.0%
+  lead_time           21   D vs B   2.80%   D vs A   3.31%   D at a discount  75.2%
+  lead_time           28   D vs B   2.42%   D vs A   3.28%   D at a discount  71.7%
+  penalty              1   D vs B   2.44%   D vs A   3.15%   D at a discount  80.5%
+  penalty            1.2   D vs B   2.75%   D vs A   3.31%   D at a discount  80.5%
+  penalty            1.5   D vs B   3.18%   D vs A   3.52%   D at a discount  80.5%
+  penalty              2   D vs B   3.85%   D vs A   3.86%   D at a discount  80.5%
+  penalty              3   D vs B   5.04%   D vs A   4.43%   D at a discount  80.5%
+  cover_days           7   D vs B   3.33%   D vs A   6.83%   D at a discount  80.5%
+  cover_days          15   D vs B   3.33%   D vs A   4.58%   D at a discount  80.5%
+  cover_days          30   D vs B   3.33%   D vs A   3.56%   D at a discount  80.5%
+  cover_days          60   D vs B   3.33%   D vs A   5.71%   D at a discount  80.5%
+  cover_days          90   D vs B   3.33%   D vs A   9.15%   D at a discount  80.5%
+
+Written: C:\Software\Quantity discount aware order optimization project\03_Code\outputs\tables\sensitivity.csv and fig11_sensitivity.png

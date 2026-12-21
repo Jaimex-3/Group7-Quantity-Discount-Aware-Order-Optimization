@@ -1,0 +1,14 @@
+Factor,Level,n,D vs B saving (%),95% CI
+Holding rate,15-22 %,169,2.216,1.51 - 2.92
+Holding rate,22-29 %,172,2.176,1.53 - 2.82
+Holding rate,29-35 %,159,2.459,1.82 - 3.10
+Demand variability (cv),low (<= 0.5),248,2.557,1.98 - 3.13
+Demand variability (cv),high (> 0.5),252,2.007,1.50 - 2.51
+Demand pattern,intermittent,166,2.393,1.60 - 3.19
+Demand pattern,smooth,334,2.223,1.81 - 2.64
+Capacity limit,absent,271,2.598,2.01 - 3.19
+Capacity limit,present,229,1.903,1.44 - 2.36
+Budget limit,absent,247,2.383,1.84 - 2.93
+Budget limit,present,253,2.179,1.64 - 2.72
+Shelf-life limit,absent,259,2.595,2.09 - 3.10
+Shelf-life limit,present,241,1.941,1.36 - 2.52

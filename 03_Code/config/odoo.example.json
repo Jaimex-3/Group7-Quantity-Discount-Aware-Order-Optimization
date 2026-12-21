@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8069",
+  "db": "qdopt",
+  "user": "admin",
+  "api_key": "paste-an-API-key-here (Odoo: My Profile > Account Security > New API Key)"
+}

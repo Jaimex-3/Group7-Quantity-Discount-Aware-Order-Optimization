@@ -1,0 +1,17 @@
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+qdopt\__init__.py          4      0   100%
+qdopt\data.py            116      0   100%
+qdopt\demand.py           29      0   100%
+qdopt\experiment.py       85      0   100%
+qdopt\generator.py        98      0   100%
+qdopt\milp.py             63      3    95%   82-83, 96
+qdopt\odoo_client.py     274      9    97%   147, 167-168, 259-260, 397-398, 424, 426
+qdopt\optimizer.py       144      2    99%   124, 135
+qdopt\report.py          158      0   100%
+qdopt\scenarios.py        63      0   100%
+qdopt\schedule.py         71      2    97%   96, 139
+qdopt\sensitivity.py      66      0   100%
+qdopt\simulation.py      149      2    99%   127-128
+----------------------------------------------------
+TOTAL                   1320     18    99%

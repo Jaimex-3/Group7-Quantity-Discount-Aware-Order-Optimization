@@ -1,0 +1,4 @@
+Comparison,Mean saving (%),95% CI,Median saving (%),D cheaper (% of scenarios),Tie (%),D dearer (%)
+D vs A,6.559,5.83 - 7.29,4.813,89.400,0.000,10.600
+D vs B,2.280,1.90 - 2.66,0.558,56.800,30.600,12.600
+D vs C,2.909,1.97 - 3.85,0.000,17.000,69.200,13.800
