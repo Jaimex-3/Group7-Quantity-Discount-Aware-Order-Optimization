@@ -3,3 +3,4 @@ _Team_Only/
 ~$*
 *.tmp
 .env
+*.zip
