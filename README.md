@@ -72,12 +72,12 @@ cd 02_Code
 python -m venv .venv
 .venv\Scripts\activate            # Windows (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m pytest                  # expected without Odoo: 473 passed, 5 skipped
+python -m pytest                  # expected without Odoo: 476 passed, 5 skipped
 coverage run -m pytest && coverage report
 ```
 
 The 5 skipped tests need a running Odoo and `ODOO_URL` (step 5 below); with
-them, all 478 pass.
+them, all 481 pass.
 
 ## Commands
 
@@ -117,6 +117,7 @@ python scripts/check_generator.py    # outputs/tables/generator_fidelity.csv, fi
 python scripts/run_simulation.py --demand calibrated            # 640 scenarios -> calibrated_*.csv, fig5-fig7
 python scripts/run_simulation.py --demand calibrated --holdout  # real Jun-Dec 2011 demand; runs once
 python scripts/run_sensitivity.py                               # about 10 minutes -> sensitivity.csv, fig11
+python scripts/product_level_ci.py                              # CIs clustered by product -> *_product_level_ci.csv
 python -m pytest tests/test_pulp_crosscheck.py                  # PuLP cross-check
 ```
 
@@ -194,8 +195,10 @@ Policies on 640 calibrated scenarios (40 products, seed 2026, A = 100):
   over B is not statistically significant (CI −0.4 to 3.0 %), although it is
   with all-units tiers (3.8 %, CI 2.4–5.2 %). These intervals are computed
   over the 40 product means, because scenarios of the same product share one
-  demand series; those in the `holdout_*.csv` files treat all 640 scenarios
-  as independent and are narrower.
+  demand series (`outputs/tables/holdout_product_level_ci.csv`); the other
+  `holdout_*.csv` files treat all 640 scenarios as independent and are
+  narrower. With a shelf-life limit D is 0.9 % dearer than B (CI −3.5 to
+  1.7 %).
 * **Discount depth and break position:** the saving over B is negligible at a
   1 % deepest discount (0.1 %), small at 2 % (0.3 %) and at least 2.8 % from
   10 %. It also shrinks when the price break is far above the EOQ.

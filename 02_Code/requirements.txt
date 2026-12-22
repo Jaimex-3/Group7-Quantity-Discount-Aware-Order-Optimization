@@ -6,6 +6,7 @@ pandas>=2.0
 matplotlib>=3.7
 # Calibrated generator (STL decomposition):
 statsmodels>=0.14
+scipy>=1.10
 # Reading the Online Retail II Excel file:
 openpyxl>=3.1
 # MILP cross-check (PuLP 3 API; bundles the CBC solver):

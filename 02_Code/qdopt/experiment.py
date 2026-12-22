@@ -155,6 +155,50 @@ def savings_by(df: pd.DataFrame, column: str, target: str = "D", versus: str = "
     return pd.DataFrame(out)
 
 
+def product_level_savings(df: pd.DataFrame, target: str = "D") -> pd.DataFrame:
+    """Saving of ``target`` with 95 % CIs clustered by product.
+
+    Scenarios of the same product share one demand series, so they are not
+    independent. Each product's scenarios are averaged first and the CI is a
+    t-interval over the product means (n = number of products). Rows: target
+    vs A and vs B overall, and vs B by discount type and by shelf-life limit.
+    """
+    from scipy import stats
+
+    wide = df.pivot(index="scenario_id", columns="policy", values="total_cost")
+    info = df[df.policy == target].set_index("scenario_id")
+    subsets = [("all scenarios", pd.Series(True, index=info.index))]
+    for kind in sorted(info.discount_type.unique()):
+        subsets.append((f"{kind} tiers", info.discount_type == kind))
+    if "has_shelf_life" in info:
+        subsets.append(("shelf-life limit present", info.has_shelf_life.astype(bool)))
+        subsets.append(("shelf-life limit absent", ~info.has_shelf_life.astype(bool)))
+    rows = []
+    for versus in ("A", "B"):
+        s = 100 * (wide[versus] - wide[target]) / wide[versus]
+        for name, mask in subsets:
+            if versus == "A" and name != "all scenarios":
+                continue
+            sel = s[mask.reindex(s.index).fillna(False).astype(bool)]
+            means = sel.groupby(info["product"].reindex(sel.index)).mean()
+            n = len(means)
+            m = float(means.mean())
+            half = float(stats.t.ppf(0.975, n - 1) * means.std(ddof=1) / math.sqrt(n)) if n > 1 else float("nan")
+            rows.append(
+                {
+                    "Comparison": f"{target} vs {versus}",
+                    "Subset": name,
+                    "Products": n,
+                    "Scenarios": len(sel),
+                    "Mean saving over product means (%)": m,
+                    "95% CI low": m - half,
+                    "95% CI high": m + half,
+                    "Mean saving over scenarios (%)": float(sel.mean()),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def rq3_factors(df: pd.DataFrame, target: str = "D", versus: str = "B") -> pd.DataFrame:
     """Saving of ``target`` over ``versus`` by holding rate, demand variability,
     demand pattern and each constraint, with n and a 95 % CI (RQ3)."""

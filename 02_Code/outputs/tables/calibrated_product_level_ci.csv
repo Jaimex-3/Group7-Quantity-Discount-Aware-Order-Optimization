@@ -1,0 +1,7 @@
+Comparison,Subset,Products,Scenarios,Mean saving over product means (%),95% CI low,95% CI high,Mean saving over scenarios (%)
+D vs A,all scenarios,40,640,3.561,3.011,4.110,3.561
+D vs B,all scenarios,40,640,3.332,2.866,3.797,3.332
+D vs B,all_units tiers,40,320,5.634,4.896,6.372,5.634
+D vs B,incremental tiers,40,320,1.029,0.483,1.575,1.029
+D vs B,shelf-life limit present,40,305,1.933,1.123,2.743,1.874
+D vs B,shelf-life limit absent,40,335,4.644,4.161,5.128,4.659

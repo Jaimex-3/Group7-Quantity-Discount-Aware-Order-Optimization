@@ -26,7 +26,14 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
-from qdopt.experiment import paired_savings, policy_summary, rq3_factors, run_experiment, savings_by  # noqa: E402
+from qdopt.experiment import (  # noqa: E402
+    paired_savings,
+    policy_summary,
+    product_level_savings,
+    rq3_factors,
+    run_experiment,
+    savings_by,
+)
 from qdopt.report import fig_cost_index, fig_rq3_heatmap, fig_saving_distribution  # noqa: E402
 
 
@@ -107,6 +114,9 @@ def main() -> None:
         by_type.to_csv(out / "holdout_savings_by_discount_type.csv", index=False, float_format="%.3f")
         by_class = savings_by(df, "demand_class")
         tables.append(("D vs B saving by demand class", by_class))
+        by_product = product_level_savings(df)
+        by_product.to_csv(out / "holdout_product_level_ci.csv", index=False, float_format="%.3f")
+        tables.append(("D saving, 95% CI clustered by product", by_product))
         cal_summary = out / "calibrated_summary_by_policy.csv"
         if cal_summary.exists():
             gen_rank = ranking(pd.read_csv(cal_summary))
@@ -129,6 +139,9 @@ def main() -> None:
             by_class = savings_by(df, "demand_class")
             by_class.to_csv(out / f"{prefix}savings_by_demand_class.csv", index=False, float_format="%.3f")
             tables.append(("D vs B saving by demand class", by_class))
+            by_product = product_level_savings(df)
+            by_product.to_csv(out / f"{prefix}product_level_ci.csv", index=False, float_format="%.3f")
+            tables.append(("D saving, 95% CI clustered by product", by_product))
 
     nums = {"": (1, 2, 3), "calibrated_": (5, 6, 7), "holdout_": (8, 9, 10)}[prefix]
     fig_cost_index(df, figs / f"fig{nums[0]}_{prefix}cost_index.png", label)

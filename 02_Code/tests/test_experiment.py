@@ -1,10 +1,20 @@
 """Experiment helpers, calibrated runs, sensitivity transforms and figures."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from qdopt.experiment import calibrated_scenario, paired_savings, policy_summary, rq3_factors, run_experiment, savings_by
+from qdopt.experiment import (
+    calibrated_scenario,
+    paired_savings,
+    policy_summary,
+    product_level_savings,
+    rq3_factors,
+    run_experiment,
+    savings_by,
+)
 from qdopt.generator import DemandGenerator
 from qdopt.report import (
     fig_cost_index,
@@ -211,3 +221,45 @@ def test_figures_are_written(tmp_path, synthetic, calibrated):
     fig_generator_example(cal, gens, ["E1", "L1"], tmp_path / "d.png", n_paths=3)
     for name in ["a.png", "a2.png", "b.png", "c.png", "d.png"]:
         assert (tmp_path / name).stat().st_size > 1000, name
+
+
+def _toy_results():
+    """Two products, two scenarios each; D saves 10/20 % (P1) and 0/40 % (P2) vs B."""
+    rows = []
+    costs = {1: ("P1", 100, 90, 100, True), 2: ("P1", 100, 80, 100, False),
+             3: ("P2", 100, 100, 100, True), 4: ("P2", 100, 60, 100, False)}
+    for sid, (prod, a, d, b, shelf) in costs.items():
+        for pol, cost in (("A", a), ("B", b), ("C", b), ("D", d)):
+            rows.append({"scenario_id": sid, "policy": pol, "total_cost": cost, "product": prod,
+                         "discount_type": "all_units" if sid % 2 else "incremental", "has_shelf_life": shelf})
+    return pd.DataFrame(rows)
+
+
+def test_product_level_savings_averages_products_first():
+    t = product_level_savings(_toy_results()).set_index(["Comparison", "Subset"])
+    row = t.loc[("D vs B", "all scenarios")]
+    assert row["Products"] == 2 and row["Scenarios"] == 4
+    assert row["Mean saving over product means (%)"] == pytest.approx(17.5)  # (15 + 20) / 2
+    # t-interval with 1 degree of freedom over the product means 15 and 20
+    assert row["95% CI low"] == pytest.approx(17.5 - 12.706 * 2.5, abs=1e-2)
+    shelf = t.loc[("D vs B", "shelf-life limit present")]
+    assert shelf["Mean saving over product means (%)"] == pytest.approx(5.0)  # (10 + 0) / 2
+    assert ("D vs A", "all scenarios") in t.index and ("D vs A", "all_units tiers") not in t.index
+
+
+def test_product_level_savings_matches_scenarios_when_balanced(calibrated):
+    t = product_level_savings(calibrated)
+    overall = t[(t.Comparison == "D vs B") & (t.Subset == "all scenarios")].iloc[0]
+    assert overall["Mean saving over product means (%)"] == pytest.approx(overall["Mean saving over scenarios (%)"])
+    assert overall["95% CI low"] <= overall["Mean saving over product means (%)"] <= overall["95% CI high"]
+
+
+def test_product_level_ci_script(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("plci", Path(__file__).resolve().parents[1] / "scripts" / "product_level_ci.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main(["--tables", str(tmp_path)]) == 1  # nothing to read
+    _toy_results().to_csv(tmp_path / "holdout_results.csv", index=False)
+    assert mod.main(["--tables", str(tmp_path)]) == 0
+    assert (tmp_path / "holdout_product_level_ci.csv").exists()
