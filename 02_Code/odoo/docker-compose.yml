@@ -1,5 +1,5 @@
 # Odoo 17.0 Community + PostgreSQL 16 for the qdopt integration demo.
-#   cd 03_Code/odoo
+#   cd 02_Code/odoo
 #   docker compose up -d            # Odoo on http://127.0.0.1:8069
 #   docker compose down             # stop (data stays in the named volumes)
 #   docker compose down -v          # stop and delete the database

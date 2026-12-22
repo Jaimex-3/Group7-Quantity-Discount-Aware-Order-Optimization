@@ -1,6 +1,6 @@
 """Run the policy comparison (A-D) and write the result tables and figures.
 
-Run from the 03_Code folder:
+Run from the 02_Code folder:
     python scripts/run_simulation.py                        # synthetic demand, 500 scenarios, seed 2026
     python scripts/run_simulation.py -n 200 --seed 7
     python scripts/run_simulation.py --demand calibrated    # 40 Online Retail II products x 16 = 640 scenarios

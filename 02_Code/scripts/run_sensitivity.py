@@ -1,6 +1,6 @@
 """One-factor-at-a-time sensitivity analysis on the calibrated scenarios (RQ3).
 
-Run from the 03_Code folder after scripts/prepare_data.py:
+Run from the 02_Code folder after scripts/prepare_data.py:
     python scripts/run_sensitivity.py                 # 40 products x 16 scenarios per level, seed 2026
 
 Writes outputs/tables/sensitivity.csv and outputs/figures/fig11_sensitivity.png.

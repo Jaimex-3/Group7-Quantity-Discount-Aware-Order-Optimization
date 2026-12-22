@@ -1,6 +1,6 @@
 """End-to-end scenarios against the running Odoo (E7); log in outputs/logs/odoo_e2e.log.
 
-Run from the 03_Code folder after odoo_setup.py and odoo_seed.py:
+Run from the 02_Code folder after odoo_setup.py and odoo_seed.py:
     python scripts/odoo_e2e.py              # scenarios 1-5 and 7 (creates draft RFQs)
     python scripts/odoo_e2e.py --check-approval PO_NAME
                                             # scenario 6: after the buyer confirmed PO_NAME in Odoo

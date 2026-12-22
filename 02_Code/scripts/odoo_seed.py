@@ -1,6 +1,6 @@
 """Load sample data into Odoo over XML-RPC (E3). Safe to run again: nothing is duplicated.
 
-Run from the 03_Code folder after scripts/odoo_setup.py and scripts/prepare_data.py:
+Run from the 02_Code folder after scripts/odoo_setup.py and scripts/prepare_data.py:
     python scripts/odoo_seed.py
 
 Creates

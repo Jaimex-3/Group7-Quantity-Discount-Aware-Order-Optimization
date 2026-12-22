@@ -1,6 +1,6 @@
 """Reproduce the worked example from the Final Project Document.
 
-Run from the 03_Code folder:
+Run from the 02_Code folder:
     python scripts/worked_example.py
 """
 

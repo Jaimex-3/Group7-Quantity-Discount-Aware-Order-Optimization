@@ -1,6 +1,6 @@
 """Fidelity check of the calibrated demand generator (final document, Section 5.4).
 
-Run from the 03_Code folder after scripts/prepare_data.py:
+Run from the 02_Code folder after scripts/prepare_data.py:
     python scripts/check_generator.py              # 50 paths per product, seed 2026
 
 Writes

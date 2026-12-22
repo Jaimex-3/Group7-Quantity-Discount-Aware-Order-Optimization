@@ -1,6 +1,6 @@
 """Prepare Online Retail II for the calibrated simulation (objective O4).
 
-Run from the 03_Code folder after downloading the data set (see README):
+Run from the 02_Code folder after downloading the data set (see README):
     python scripts/prepare_data.py
     python scripts/prepare_data.py --raw data/raw/online_retail_II.xlsx
 

@@ -1,6 +1,6 @@
 """Recommend an order quantity for a product in Odoo and create a draft RFQ.
 
-Run from the 03_Code folder (Odoo settings: environment variables or config/odoo.local.json):
+Run from the 02_Code folder (Odoo settings: environment variables or config/odoo.local.json):
     python scripts/recommend_order.py --product QD-DEMO --dry-run
     python scripts/recommend_order.py --product QD-DEMO                      # creates a draft RFQ
     python scripts/recommend_order.py --product QD-DEMO --shelf-life-days 90

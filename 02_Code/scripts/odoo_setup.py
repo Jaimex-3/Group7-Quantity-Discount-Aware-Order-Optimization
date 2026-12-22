@@ -1,6 +1,6 @@
 """Create the Odoo database, install the apps and log the field names (E1, E2).
 
-Run from the 03_Code folder once the container is up (cd odoo && docker compose up -d):
+Run from the 02_Code folder once the container is up (cd odoo && docker compose up -d):
     python scripts/odoo_setup.py                    # database "qdopt" on http://127.0.0.1:8069
 
 * creates the database (no demo data) if it does not exist, with a random
