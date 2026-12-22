@@ -3,9 +3,8 @@
 **Group 7 · Special Topics in Software Engineering · Maltepe University**
 Instructor: Asst. Prof. Dr. Önder Tombuş
 
-Team: Yavuz Yaman (220706042), Emre Koç (220706047), Deniz Sarıgül (220706027),
-Muhammed Mirza Bekiroğlu (220706022), Muzaffer Demirhan (230706004),
-Sümeyra Durdağı Bilgili (220706901)
+Team: Yavuz Yaman, Emre Koç, Deniz Sarıgül, Muhammed Mirza Bekiroğlu,
+Muzaffer Demirhan, Sümeyra Durdağı Bilgili
 
 Repository: https://github.com/Jaimex-3/Group7-Quantity-Discount-Aware-Order-Optimization
 
